@@ -14,6 +14,6 @@ helmCharts:
 secretGenerator:
   - name: oauth2-proxy
     literals:
-      - client-id=<secrets/data/oauth-client/dex/oauth2-proxy#client_id>
-      - client-secret=<secrets/data/oauth-client/dex/oauth2-proxy#client_secret>
-      - cookie-secret=<secrets/data/oauth2-proxy/oidc#cookie-secret>
+      - client-id=<path:secrets/data/oauth-client/dex/oauth2-proxy#client_id>
+      - client-secret=<path:secrets/data/oauth-client/dex/oauth2-proxy#client_secret>
+      - cookie-secret=<path:secrets/data/oauth2-proxy/oidc#cookie-secret>
