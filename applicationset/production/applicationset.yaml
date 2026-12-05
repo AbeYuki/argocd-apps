@@ -141,6 +141,15 @@ spec:
             syncOptions:
               - CreateNamespace=true
               - ServerSideApply=true
+          - name: oauth2-proxy
+            namespace: oauth2-proxy
+            repoURL: https://github.com/AbeYuki/argocd-apps.git
+            path: ./manifests/oauth2-proxy/production/
+            plugin: "argocd-vault-plugin-kustomize-helmcharts"
+            autoSync: false
+            syncOptions:
+              - CreateNamespace=true
+              - ServerSideApply=true            
           - name: keycloak
             namespace: keycloak
             repoURL: https://github.com/AbeYuki/argocd-apps.git

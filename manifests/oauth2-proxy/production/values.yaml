@@ -1,0 +1,54 @@
+replicaCount: 2
+revisionHistoryLimit: 3
+
+config:
+  existingSecret: oauth2-proxy
+  cookieName: __Secure-oauth2-proxy
+
+  configFile: |-
+    provider = "oidc"
+    provider_display_name = "Dex"
+    oidc_issuer_url = "<path:secrets/data/oauth2-proxy/oidc#issuer_url>"
+    oidc_email_claim = "email"
+    oidc_groups_claim = "groups"
+    scope = "openid profile email groups"
+    code_challenge_method = "S256"
+    redirect_url = "<path:secrets/data/oauth2-proxy/oidc#redirect_url>"
+    email_domains = [
+      "<path:secrets/data/oauth2-proxy/email_domain#domain_1>"
+    ]
+    # allowed_groups = [""]
+
+    reverse_proxy = true
+    upstreams = ["static://202"]
+    set_xauthrequest = true
+    skip_provider_button = true
+
+    cookie_secure = true
+    cookie_httponly = true
+    cookie_samesite = "lax"
+    cookie_expire = "1h"
+    cookie_refresh = "0"
+    # cookie_domains = [""]
+    # whitelist_domains = [""]
+
+authenticatedEmailsFile:
+  enabled: true
+  persistence: secret
+  restricted_access: |-
+    <path:secrets/data/oauth2-proxy/restricted_access#email_1>
+    <path:secrets/data/oauth2-proxy/restricted_access#email_2>
+
+podSecurityContext:
+  runAsNonRoot: true
+  seccompProfile:
+    type: RuntimeDefault
+
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi
