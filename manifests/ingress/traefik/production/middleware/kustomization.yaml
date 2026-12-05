@@ -1,4 +1,5 @@
 resources:
+  - oauth2-auth.yaml
   - ip-whitelist.yaml
   - basic-auth.yaml
   - redirect-viteful-location-1.yaml

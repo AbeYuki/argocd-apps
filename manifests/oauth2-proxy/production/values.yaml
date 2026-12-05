@@ -32,8 +32,8 @@ config:
     cookie_samesite = "lax"
     cookie_expire = "1h"
     cookie_refresh = "0"
-    # cookie_domains = [""]
-    # whitelist_domains = [""]
+    cookie_domains = ["<path:secrets/data/oauth2-proxy/oidc#cookie_domains>"]
+    whitelist_domains = ["<path:secrets/data/oauth2-proxy/oidc#whitelist_domains>"]
 
 authenticatedEmailsFile:
   enabled: true

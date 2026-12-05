@@ -6,7 +6,7 @@ metadata:
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod-dns01
     traefik.ingress.kubernetes.io/router.entrypoints: websecure
-    traefik.ingress.kubernetes.io/router.middlewares: longhorn-system-ip-whitelist@kubernetescrd,longhorn-system-basic-auth@kubernetescrd
+    traefik.ingress.kubernetes.io/router.middlewares: longhorn-system-ip-whitelist@kubernetescrd,longhorn-system-basic-auth@kubernetescrd,longhorn-system-oauth2-auth@kubernetescrd
 spec:
   ingressClassName: traefik
   tls:
