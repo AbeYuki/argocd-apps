@@ -27,6 +27,9 @@ notifications:
 configs:
   params:
     server.insecure: true
+    # sync のタイムアウトを延長
+    controller.repo.server.timeout.seconds: "300"
+    server.repo.server.timeout.seconds: "300"
   cm:
     url: <path:secrets/data/argocd/cm/production#url>
     exec.enabled: true
@@ -125,7 +128,9 @@ configs:
       argocd-vault-plugin-kustomize-helmcharts: # plugin name
         generate:
           command:
-            - sh
+            - bash
+            - "-o"
+            - pipefail
             - "-c"
             - "kustomize build --enable-helm --load-restrictor=LoadRestrictionsNone . | argocd-vault-plugin generate -s argocd:argocd-vault-plugin-credentials -"
         lockRepo: false
@@ -201,6 +206,9 @@ repoServer:
     - name: helm-template
       command: [/var/run/argocd/argocd-cmp-server]
       image: quay.io/argoproj/argocd:v3.6.4
+      env:
+        - name: ARGOCD_EXEC_TIMEOUT
+          value: "300s"
       securityContext:
         runAsNonRoot: true
         runAsUser: 999
@@ -227,6 +235,9 @@ repoServer:
     - name: helm-template-avp
       command: [/var/run/argocd/argocd-cmp-server]
       image: quay.io/argoproj/argocd:v3.6.4
+      env:
+        - name: ARGOCD_EXEC_TIMEOUT
+          value: "300s"
       securityContext:
         runAsNonRoot: true
         runAsUser: 999
@@ -253,6 +264,9 @@ repoServer:
     - name: helmfile
       command: [/var/run/argocd/argocd-cmp-server]
       image: quay.io/argoproj/argocd:v3.6.4
+      env:
+        - name: ARGOCD_EXEC_TIMEOUT
+          value: "300s"
       securityContext:
         runAsNonRoot: true
         runAsUser: 999
@@ -279,6 +293,9 @@ repoServer:
     - name: avp-kustomize
       command: [/var/run/argocd/argocd-cmp-server]
       image: quay.io/argoproj/argocd:v3.6.4
+      env:
+        - name: ARGOCD_EXEC_TIMEOUT
+          value: "300s"
       securityContext:
         runAsNonRoot: true
         runAsUser: 999
@@ -305,6 +322,9 @@ repoServer:
     - name: kustomize-helmcharts
       command: [/var/run/argocd/argocd-cmp-server]
       image: quay.io/argoproj/argocd:v3.6.4
+      env:
+        - name: ARGOCD_EXEC_TIMEOUT
+          value: "300s"
       securityContext:
         runAsNonRoot: true
         runAsUser: 999
@@ -331,6 +351,9 @@ repoServer:
     - name: avp-kustomize-helmcharts
       command: [/var/run/argocd/argocd-cmp-server]
       image: quay.io/argoproj/argocd:v3.6.4
+      env:
+        - name: ARGOCD_EXEC_TIMEOUT
+          value: "300s"
       securityContext:
         runAsNonRoot: true
         runAsUser: 999
