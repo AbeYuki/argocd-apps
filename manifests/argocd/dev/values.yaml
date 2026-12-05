@@ -1,4 +1,6 @@
 global:
+  networkPolicy:
+    create: false
   logging:
     level: info
 
@@ -87,6 +89,7 @@ configs:
         lockRepo: false
 repoServer:
   name: repo-server
+  automountServiceAccountToken: true
   replicas: 1
   autoscaling:
     enabled: true

@@ -1,4 +1,6 @@
 global:
+  networkPolicy:
+    create: false
   logging:
     level: info
 
@@ -129,6 +131,7 @@ configs:
         lockRepo: false
 repoServer:
   name: repo-server
+  automountServiceAccountToken: true
   metrics:
     enabled: true
   replicas: 2
@@ -197,7 +200,7 @@ repoServer:
   extraContainers:
     - name: helm-template
       command: [/var/run/argocd/argocd-cmp-server]
-      image: quay.io/argoproj/argocd:v2.10.4
+      image: quay.io/argoproj/argocd:v3.6.4
       securityContext:
         runAsNonRoot: true
         runAsUser: 999
@@ -223,7 +226,7 @@ repoServer:
           readOnly: true
     - name: helm-template-avp
       command: [/var/run/argocd/argocd-cmp-server]
-      image: quay.io/argoproj/argocd:v2.10.4
+      image: quay.io/argoproj/argocd:v3.6.4
       securityContext:
         runAsNonRoot: true
         runAsUser: 999
@@ -249,7 +252,7 @@ repoServer:
           readOnly: true
     - name: helmfile
       command: [/var/run/argocd/argocd-cmp-server]
-      image: quay.io/argoproj/argocd:v2.10.4
+      image: quay.io/argoproj/argocd:v3.6.4
       securityContext:
         runAsNonRoot: true
         runAsUser: 999
@@ -275,7 +278,7 @@ repoServer:
           readOnly: true
     - name: avp-kustomize
       command: [/var/run/argocd/argocd-cmp-server]
-      image: quay.io/argoproj/argocd:v2.10.4
+      image: quay.io/argoproj/argocd:v3.6.4
       securityContext:
         runAsNonRoot: true
         runAsUser: 999
@@ -301,7 +304,7 @@ repoServer:
           readOnly: true
     - name: kustomize-helmcharts
       command: [/var/run/argocd/argocd-cmp-server]
-      image: quay.io/argoproj/argocd:v2.10.4
+      image: quay.io/argoproj/argocd:v3.6.4
       securityContext:
         runAsNonRoot: true
         runAsUser: 999
@@ -327,7 +330,7 @@ repoServer:
           readOnly: true
     - name: avp-kustomize-helmcharts
       command: [/var/run/argocd/argocd-cmp-server]
-      image: quay.io/argoproj/argocd:v2.10.4
+      image: quay.io/argoproj/argocd:v3.6.4
       securityContext:
         runAsNonRoot: true
         runAsUser: 999
@@ -399,7 +402,7 @@ server:
       - name: rollout-extension
         env:
           - name: EXTENSION_URL
-            value: https://github.com/argoproj-labs/rollout-extension/releases/download/v0.3.7/extension.tar
+            value: https://github.com/argoproj-labs/rollout-extension/releases/download/v0.4.2/extension.tar
   autoscaling:
     enabled: true
     minReplicas: 1
