@@ -4,7 +4,10 @@ revisionHistoryLimit: 3
 config:
   existingSecret: oauth2-proxy
   cookieName: __Secure-oauth2-proxy
-
+  requiredSecretKeys:
+    - client-id
+    - client-secret
+    - cookie-secret
   configFile: |-
     provider = "oidc"
     provider_display_name = "Dex"

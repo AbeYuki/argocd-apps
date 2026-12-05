@@ -10,3 +10,10 @@ helmCharts:
     releaseName: oauth2-proxy
     namespace: oauth2-proxy
     valuesFile: values.yaml
+
+secretGenerator:
+  - name: oauth2-proxy
+    literals:
+      - client_id=<secrets/data/oauth-client/dex/oauth2-proxy#client_id>
+      - client_secret=<secrets/data/oauth-client/dex/oauth2-proxy#client_secret>
+      - cookie-secret=<secrets/data/oauth2-proxy/oidc#cookie-secret>
