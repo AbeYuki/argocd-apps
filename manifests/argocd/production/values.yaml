@@ -137,6 +137,11 @@ configs:
 repoServer:
   name: repo-server
   automountServiceAccountToken: true
+  # Resource-based HPA requires requests on every regular container, including CMPs.
+  resources:
+    requests:
+      cpu: 100m
+      memory: 256Mi
   metrics:
     enabled: true
   replicas: 2
@@ -206,6 +211,10 @@ repoServer:
     - name: helm-template
       command: [/var/run/argocd/argocd-cmp-server]
       image: quay.io/argoproj/argocd:v3.6.4
+      resources:
+        requests:
+          cpu: 50m
+          memory: 128Mi
       env:
         - name: ARGOCD_EXEC_TIMEOUT
           value: "300s"
@@ -235,6 +244,10 @@ repoServer:
     - name: helm-template-avp
       command: [/var/run/argocd/argocd-cmp-server]
       image: quay.io/argoproj/argocd:v3.6.4
+      resources:
+        requests:
+          cpu: 50m
+          memory: 128Mi
       env:
         - name: ARGOCD_EXEC_TIMEOUT
           value: "300s"
@@ -264,6 +277,10 @@ repoServer:
     - name: helmfile
       command: [/var/run/argocd/argocd-cmp-server]
       image: quay.io/argoproj/argocd:v3.6.4
+      resources:
+        requests:
+          cpu: 50m
+          memory: 128Mi
       env:
         - name: ARGOCD_EXEC_TIMEOUT
           value: "300s"
@@ -293,6 +310,10 @@ repoServer:
     - name: avp-kustomize
       command: [/var/run/argocd/argocd-cmp-server]
       image: quay.io/argoproj/argocd:v3.6.4
+      resources:
+        requests:
+          cpu: 50m
+          memory: 128Mi
       env:
         - name: ARGOCD_EXEC_TIMEOUT
           value: "300s"
@@ -322,6 +343,10 @@ repoServer:
     - name: kustomize-helmcharts
       command: [/var/run/argocd/argocd-cmp-server]
       image: quay.io/argoproj/argocd:v3.6.4
+      resources:
+        requests:
+          cpu: 50m
+          memory: 128Mi
       env:
         - name: ARGOCD_EXEC_TIMEOUT
           value: "300s"
@@ -351,6 +376,10 @@ repoServer:
     - name: avp-kustomize-helmcharts
       command: [/var/run/argocd/argocd-cmp-server]
       image: quay.io/argoproj/argocd:v3.6.4
+      resources:
+        requests:
+          cpu: 50m
+          memory: 128Mi
       env:
         - name: ARGOCD_EXEC_TIMEOUT
           value: "300s"
@@ -416,6 +445,10 @@ repoServer:
       readOnly: true
 server:
   name: server
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
   metrics:
     enabled: true
   replicas: 1
