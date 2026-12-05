@@ -95,6 +95,11 @@ config:
       secret: <path:secrets/data/oauth-client/dex/ac/production#client_secret>
       redirectURIs:
         - "<path:secrets/data/oauth-client/dex/ac/production#redirect_uri>"
+    - id: <path:secrets/data/oauth-client/dex/oauth2-proxy#client_id>
+      name: <path:secrets/data/oauth-client/dex/oauth2-proxy#client_id>
+      secret: <path:secrets/data/oauth-client/dex/oauth2-proxy#client_secret>
+      redirectURIs:
+        - <path:secrets/data/oauth-client/dex/oauth2-proxy#redirect_uri>
   
 
 serviceAccount:
