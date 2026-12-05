@@ -17,9 +17,7 @@ config:
     scope = "openid profile email groups"
     code_challenge_method = "S256"
     redirect_url = "<path:secrets/data/oauth2-proxy/oidc#redirect_url>"
-    email_domains = [
-      "<path:secrets/data/oauth2-proxy/email_domain#domain_1>"
-    ]
+    # email_domains = [""]
     # allowed_groups = [""]
 
     reverse_proxy = true
