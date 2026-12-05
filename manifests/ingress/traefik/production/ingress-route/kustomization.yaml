@@ -5,6 +5,7 @@ resources:
   - keycloak-dev-aimhighergg-com.yaml
   - nextcloud-aimhighergg-com.yaml
   - nextcloud-dev-aimhighergg-com.yaml
+  - oauth2-proxy-aimhighergg-com.yaml
   - traefik-dashboard.yaml
   - vault-aimhighergg-com.yaml
   - viteful-dev.yaml
