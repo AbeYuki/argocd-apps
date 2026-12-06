@@ -13,16 +13,6 @@ spec:
       kind: EnvoyProxy
       name: envoy-gateway-proxy
   listeners:
-    - name: http-www-aimhighergg-com
-      protocol: HTTP
-      port: 80
-      hostname: "www.aimhighergg.com"
-      allowedRoutes: # HTTPRoute リソースの namespace
-        namespaces:
-          from: Selector
-          selector: # namespace リソースの label を設定
-            matchLabels:
-              gateway: www-aimhighergg-com
     - name: https-www-aimhighergg-com
       protocol: HTTPS
       port: 443
@@ -36,16 +26,6 @@ spec:
         namespaces:
           from: Selector
           selector: 
-            matchLabels:
-              gateway: www-aimhighergg-com
-    - name: http-wiki-aimhighergg-com
-      protocol: HTTP
-      port: 80
-      hostname: "wiki.aimhighergg.com"
-      allowedRoutes: # HTTPRoute リソースの namespace
-        namespaces:
-          from: Selector
-          selector: # namespace リソースの label を設定
             matchLabels:
               gateway: www-aimhighergg-com
     - name: https-wiki-aimhighergg-com
@@ -63,13 +43,6 @@ spec:
           selector: 
             matchLabels:
               gateway: www-aimhighergg-com
-    - name: http-argocd-aimhighergg-com
-      protocol: HTTP
-      port: 80
-      hostname: "argocd.aimhighergg.com"
-      allowedRoutes:
-        namespaces:
-          from: All
     - name: https-argocd-aimhighergg-com
       protocol: HTTPS
       port: 443
@@ -79,13 +52,6 @@ spec:
         certificateRefs:
           - kind: Secret
             name: argocd-aimhighergg-com-tls
-      allowedRoutes:
-        namespaces:
-          from: All
-    - name: http-grafana-aimhighergg-com
-      protocol: HTTP
-      port: 80
-      hostname: "grafana.aimhighergg.com"
       allowedRoutes:
         namespaces:
           from: All
