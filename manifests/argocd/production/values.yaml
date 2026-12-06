@@ -5,6 +5,10 @@ global:
     level: info
 
 controller:
+  resources:
+    requests:
+      cpu: 500m
+      memory: 1Gi
   metrics:
     enabled: true
 
