@@ -12,6 +12,15 @@ spec:
       image: summerwind/actions-runner:ubuntu-22.04
       nodeSelector:
         kubernetes.io/arch: arm64
+      # Spread runners (and their RWO volume attachments) across nodes.
+      # ARC adds this label to each runner Pod, including replacement Pods.
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  runner-deployment-name: arc-runner-terraform-sakura-cloud-dns
+              topologyKey: kubernetes.io/hostname
       labels:
         - self-hosted
         - kubernetes

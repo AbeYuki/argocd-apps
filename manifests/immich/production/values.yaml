@@ -65,7 +65,7 @@ machineLearning:
       memory: 2048Mi
       cpu: "1"
   persistence:
-    storageClassName: "longhorn-replica-1"
+    storageClassName: "nfs-apps"
     accessModes:
-      - ReadWriteOnce
-    size: 3Gi
+      - ReadWriteMany
+    size: 5Gi
