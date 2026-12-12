@@ -21,13 +21,13 @@ spec:
       # Kubernetes hooks share this generic ephemeral PVC with job/action Pods.
       # emptyDir cannot be shared between Pods.
       workVolumeClaimTemplate:
-        storageClassName: "longhorn"
+        storageClassName: "longhorn-replica-2"
         accessModes:
           - ReadWriteOnce
         resources:
           requests:
             # Leave room for providers, downloads, Terraform and runner temp files.
-            storage: 10Gi
+            storage: 2Gi
       initContainers:
         - name: runner-assets
           # /home/runner/k8s contains the volume-based hooks (0.7.0).
