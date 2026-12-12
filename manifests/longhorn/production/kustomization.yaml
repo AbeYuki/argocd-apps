@@ -7,3 +7,6 @@ helmCharts:
     valuesFile: values.yaml
     additionalValuesFiles:
       - additional-values.yaml
+
+resources:
+  - allow-prometheus-metrics.yaml
