@@ -5,10 +5,10 @@ db:
       - ReadWriteOnce
     size: 1Gi
   secret:
-    MARIADB_ROOT_PASSWORD: <path:secrets/data/nextcloud/production#MYSQL_ROOT_PASSWORD>
-    MARIADB_PASSWORD: <path:secrets/data/nextcloud/production#MYSQL_PASSWORD>
-    MARIADB_DATABASE: <path:secrets/data/nextcloud/production#MYSQL_DATABASE>
-    MARIADB_USER: <path:secrets/data/nextcloud/production#MYSQL_USER>
+    MARIADB_ROOT_PASSWORD: <path:secrets/data/production/nextcloud#MYSQL_ROOT_PASSWORD>
+    MARIADB_PASSWORD: <path:secrets/data/production/nextcloud#MYSQL_PASSWORD>
+    MARIADB_DATABASE: <path:secrets/data/production/nextcloud#MYSQL_DATABASE>
+    MARIADB_USER: <path:secrets/data/production/nextcloud#MYSQL_USER>
 nextcloud:
   persistence:
     storageClass: longhorn-replica-2

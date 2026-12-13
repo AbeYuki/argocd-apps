@@ -1,12 +1,12 @@
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: <path:secrets/data/viteful/production/env#VITE_LOCATION_NAME_2>-<path:secrets/data/viteful/production/namespace#NAMESPACE>-tls
-  namespace: <path:secrets/data/viteful/production/namespace#NAMESPACE>
+  name: <path:secrets/data/production/viteful/env#VITE_LOCATION_NAME_2>-<path:secrets/data/production/viteful/namespace#NAMESPACE>-tls
+  namespace: <path:secrets/data/production/viteful/namespace#NAMESPACE>
 spec:
-  secretName: <path:secrets/data/viteful/production/env#VITE_LOCATION_NAME_2>-<path:secrets/data/viteful/production/namespace#NAMESPACE>-tls
+  secretName: <path:secrets/data/production/viteful/env#VITE_LOCATION_NAME_2>-<path:secrets/data/production/viteful/namespace#NAMESPACE>-tls
   issuerRef:
     kind: ClusterIssuer
     name: letsencrypt-prod-dns01-zone-2
   dnsNames:
-    - <path:secrets/data/viteful/production/ingress#HOST_2>
+    - <path:secrets/data/production/viteful/ingress#HOST_2>
