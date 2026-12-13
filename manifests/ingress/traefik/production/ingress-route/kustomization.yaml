@@ -3,6 +3,7 @@ resources:
   - dex-dev-aimhighergg-com.yaml
   - keycloak-aimhighergg-com.yaml
   - keycloak-dev-aimhighergg-com.yaml
+  - registry-aimhighergg-com.yaml
   - nextcloud-aimhighergg-com.yaml
   - nextcloud-dev-aimhighergg-com.yaml
   - oauth2-proxy-aimhighergg-com.yaml
@@ -12,4 +13,3 @@ resources:
   - viteful-location-1.yaml
   - viteful-location-2.yaml
   - viteful-location-3.yaml
-  - zot-aimhighergg-com.yaml
