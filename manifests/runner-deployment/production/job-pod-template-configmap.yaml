@@ -10,7 +10,8 @@ data:
         - name: "$job"
           resources:
             requests:
-              cpu: "1"
+              # Reserve a baseline; allow bursts without a CPU limit.
+              cpu: "250m"
               memory: 2Gi
             limits:
               memory: 4Gi
