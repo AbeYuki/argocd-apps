@@ -75,7 +75,7 @@ config:
       name: Bloggg
       secret: <path:secrets/data/development/oauth-client/dex/bloggg#client_secret>
       redirectURIs:
-        - "<path:secrets/data/development/bloggg#redirect_uri>"
+        - "<path:secrets/data/development/oauth-client/dex/bloggg#redirect_uri>"
         - http://localhost:8080/api/auth/callback
     - id: <path:secrets/data/development/oauth-client/dex/nc#client_id>
       name: <path:secrets/data/development/oauth-client/dex/nc#name>

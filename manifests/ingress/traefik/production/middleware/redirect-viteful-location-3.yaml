@@ -1,7 +1,7 @@
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
-  name: <path:secrets/data/production/viteful/env#VITE_LOCATION_NAME_3>-<path:secrets/data/viteful/production/namespace#NAMESPACE>-redirect
+  name: <path:secrets/data/production/viteful/env#VITE_LOCATION_NAME_3>-<path:secrets/data/production/viteful/namespace#NAMESPACE>-redirect
   namespace: <path:secrets/data/production/viteful/namespace#NAMESPACE>
 spec:
   redirectRegex:
