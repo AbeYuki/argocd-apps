@@ -1,5 +1,6 @@
 resources:
   - argocd-aimhighergg-com.yaml
+  - dev-aimhighergg-com.yaml
   - grafana-aimhighergg-com.yaml
   #- longhorn-aimhighergg-com.yaml
   #- prometheus-aimhighergg-com.yaml

@@ -67,3 +67,15 @@ spec:
       allowedRoutes:
         namespaces:
           from: All
+    - name: https-dev-aimhighergg-com
+      protocol: HTTPS
+      port: 443
+      hostname: "dev.aimhighergg.com"
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - kind: Secret
+            name: dev-aimhighergg-com-tls
+      allowedRoutes:
+        namespaces:
+          from: All
