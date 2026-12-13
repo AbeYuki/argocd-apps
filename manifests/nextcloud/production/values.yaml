@@ -22,16 +22,16 @@ nextcloud:
         - ReadWriteMany
       size: 5Gi
   secret:
-    NEXTCLOUD_ADMIN_USER: <path:secrets/data/nextcloud/production#NEXTCLOUD_ADMIN_USER>
-    NEXTCLOUD_ADMIN_PASSWORD: <path:secrets/data/nextcloud/production#NEXTCLOUD_ADMIN_PASSWORD>
-    MYSQL_PASSWORD: <path:secrets/data/nextcloud/production#MYSQL_PASSWORD>
-    MYSQL_DATABASE: <path:secrets/data/nextcloud/production#MYSQL_DATABASE>
-    MYSQL_USER: <path:secrets/data/nextcloud/production#MYSQL_USER>
-    NEXTCLOUD_TRUSTED_DOMAINS: <path:secrets/data/nextcloud/production#NEXTCLOUD_TRUSTED_DOMAINS>
+    NEXTCLOUD_ADMIN_USER: <path:secrets/data/production/nextcloud#NEXTCLOUD_ADMIN_USER>
+    NEXTCLOUD_ADMIN_PASSWORD: <path:secrets/data/production/nextcloud#NEXTCLOUD_ADMIN_PASSWORD>
+    MYSQL_PASSWORD: <path:secrets/data/production/nextcloud#MYSQL_PASSWORD>
+    MYSQL_DATABASE: <path:secrets/data/production/nextcloud#MYSQL_DATABASE>
+    MYSQL_USER: <path:secrets/data/production/nextcloud#MYSQL_USER>
+    NEXTCLOUD_TRUSTED_DOMAINS: <path:secrets/data/production/nextcloud#NEXTCLOUD_TRUSTED_DOMAINS>
     OVERWRITEPROTOCOL: "https"
-    OVERWRITEHOST: <path:secrets/data/nextcloud/production#OVERWRITEHOST>
-    OVERWRITECLIURL: <path:secrets/data/nextcloud/production#OVERWRITECLIURL>
-    TRUSTED_PROXIES: <path:secrets/data/nextcloud/production#TRUSTED_PROXIES>
+    OVERWRITEHOST: <path:secrets/data/production/nextcloud#OVERWRITEHOST>
+    OVERWRITECLIURL: <path:secrets/data/production/nextcloud#OVERWRITECLIURL>
+    TRUSTED_PROXIES: <path:secrets/data/production/nextcloud#TRUSTED_PROXIES>
 sso:
   enabled: true
   allowLocalRemoteServers: true

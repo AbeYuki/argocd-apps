@@ -62,20 +62,20 @@ config:
           - profile
           - email
   staticClients:
-    - id: <path:secrets/data/oauth-client/dex-dev/immich-dev#client_id>
+    - id: <path:secrets/data/development/oauth-client/dex/immich#client_id>
       name: Immich Dev
-      secret: <path:secrets/data/oauth-client/dex-dev/immich-dev#client_secret>
+      secret: <path:secrets/data/development/oauth-client/dex/immich#client_secret>
       redirectURIs:
-        - "<path:secrets/data/production/immich-dev#EXTERNAL_DOMAIN>/auth/login"
-        - "<path:secrets/data/production/immich-dev#EXTERNAL_DOMAIN>/user-settings"
-        - "<path:secrets/data/production/immich-dev#EXTERNAL_DOMAIN>/api/oauth/mobile-redirect"
+        - "<path:secrets/data/development/immich#EXTERNAL_DOMAIN>/auth/login"
+        - "<path:secrets/data/development/immich#EXTERNAL_DOMAIN>/user-settings"
+        - "<path:secrets/data/development/immich#EXTERNAL_DOMAIN>/api/oauth/mobile-redirect"
         - "http://localhost:8080/auth/login"
         - "http://localhost:8080/user-settings"
-    - id: <path:secrets/data/oauth-client/dex-dev/bloggg#client_id>
+    - id: <path:secrets/data/development/oauth-client/dex/bloggg#client_id>
       name: Bloggg
-      secret: <path:secrets/data/oauth-client/dex-dev/bloggg#client_secret>
+      secret: <path:secrets/data/development/oauth-client/dex/bloggg#client_secret>
       redirectURIs:
-        - "<path:secrets/data/production/bloggg#redirect_uri>"
+        - "<path:secrets/data/development/bloggg#redirect_uri>"
         - http://localhost:8080/api/auth/callback
     - id: <path:secrets/data/development/oauth-client/nc/dev#client_id>
       name: <path:secrets/data/development/oauth-client/nc/dev#name>
