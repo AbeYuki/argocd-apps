@@ -1,0 +1,15 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: zot-aimhighergg.com
+  namespace: zot
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: Host(`zot.aimhighergg.com`)
+      services:
+        - name: zot
+          port:  5000
+  tls:
+    secretName: zot-aimhighergg-com-tls
