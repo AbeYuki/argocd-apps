@@ -7,10 +7,10 @@ resources:
 
 images:
   - name: bloggg-api
-    newName: bloggg-api
+    newName: registry.aimhighergg.com/bloggg-api
     newTag: 0.1.0
   - name: bloggg-ui
-    newName: bloggg-ui
+    newName: registry.aimhighergg.com/bloggg-ui
     newTag: 0.1.0
   - name: ghcr.io/cloudnative-pg/postgresql
     newTag: "16"
