@@ -20,63 +20,90 @@ pvc:
   storage: 20Gi
   storageClassName: nfs-apps
 
-mountConfig: false
+config: {}
+mountConfig: true
 configFiles:
-  config.json: null
-config:
-  distSpecVersion: 1.1.0
-  storage:
-    rootDirectory: /var/lib/registry
-    gc: true
-    dedupe: true
-  http:
-    address: 0.0.0.0
-    port: "5000"
-    externalUrl: <path:secrets/data/production/zot/ingress#url>
-    realm: zot
-    auth:
-      apikey: true
-      htpasswd:
-        path: /secret/htpasswd
-      openid:
-        providers:
-          oidc:
-            issuer: <path:secrets/data/production/zot/oidc#issuer>
-            credentialsFile: /secret/oidc-credentials.json
-            scopes:
-              - openid
-              - profile
-              - email
-    accessControl:
-      repositories:
-        "**":
-          policies:
-            - users:
-                - <path:secrets/data/production/zot/config#machine_user>
-              actions:
-                - read
-          defaultPolicy: []
-          anonymousPolicy: []
-      adminPolicy:
-        users:
-          - <path:secrets/data/production/zot/config#admin_user>
-        actions:
-          - read
-          - create
-          - update
-          - delete
-  extensions:
-    search:
-      enable: true
-      cve:
-        updateInterval: 24h
-    ui:
-      enable: true
-  log:
-    level: info
+  config.json: |-
+    {
+      "distSpecVersion": "1.1.0",
+      "storage": {
+        "rootDirectory": "/var/lib/registry",
+        "gc": true,
+        "dedupe": true
+      },
+      "http": {
+        "address": "0.0.0.0",
+        "port": "5000",
+        "externalUrl": "<path:secrets/data/production/zot/ingress#url>",
+        "realm": "zot",
+        "auth": {
+          "apikey": true,
+          "htpasswd": {
+            "path": "/secret/htpasswd"
+          },
+          "openid": {
+            "providers": {
+              "oidc": {
+                "issuer": "<path:secrets/data/production/zot/oidc#issuer>",
+                "credentialsFile": "/secret/oidc-credentials.json",
+                "scopes": [
+                  "openid",
+                  "profile",
+                  "email"
+                ]
+              }
+            },
+            "callbackAllowOrigins": [
+              "<path:secrets/data/production/zot/ingress#url>"
+            ]
+          }
+        },
+        "accessControl": {
+          "repositories": {
+            "**": {
+              "policies": [
+                {
+                  "users": [
+                    "<path:secrets/data/production/zot/config#machine_user>"
+                  ],
+                  "actions": [
+                    "read"
+                  ]
+                }
+              ],
+              "defaultPolicy": [],
+              "anonymousPolicy": []
+            }
+          },
+          "adminPolicy": {
+            "users": [
+              "<path:secrets/data/production/zot/config#admin_user>"
+            ],
+            "actions": [
+              "read",
+              "create",
+              "update",
+              "delete"
+            ]
+          }
+        }
+      },
+      "extensions": {
+        "search": {
+          "enable": true,
+          "cve": {
+            "updateInterval": "24h"
+          }
+        },
+        "ui": {
+          "enable": true
+        }
+      },
+      "log": {
+        "level": "info"
+      }
+    }
 
-# Resolve these placeholders with argocd-vault-plugin after Helm rendering.
-# htpasswd must contain only the bcrypt entry for the machine user `zot`.
 mountSecret: true
 secretFiles:
   htpasswd: <path:secrets/data/production/zot/config#htpasswd_hash>
