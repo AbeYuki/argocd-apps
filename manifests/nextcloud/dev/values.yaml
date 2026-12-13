@@ -37,8 +37,8 @@ sso:
   allowLocalRemoteServers: true
   provider: "dex"
   issuer:  <path:secrets/data/nextcloud/dev#ISSUER>
-  clientId: <path:secrets/data/oauth-client/dex/nc/dev#client_id>
-  clientSecret: <path:secrets/data/oauth-client/dex/nc/dev#client_secret>
+  clientId: <path:secrets/data/development/oauth-client/dex/nc#client_id>
+  clientSecret: <path:secrets/data/development/oauth-client/dex/nc#client_secret>
   app:
     enabled: true 
   scopes: "openid profile email"

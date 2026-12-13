@@ -32,9 +32,9 @@ config:
     #  id: entra-id
     #  name: Microsoft Entra ID
     #  config:
-    #    issuer: "https://login.microsoftonline.com/<path:secrets/data/oauth-client/entra-id/dex#tenant_id>/v2.0"
-    #    clientID: <path:secrets/data/oauth-client/entra-id/dex#client_id>
-    #    clientSecret: <path:secrets/data/oauth-client/entra-id/dex#client_secret>
+    #    issuer: "https://login.microsoftonline.com/<path:secrets/data/production/oauth-client/entra-id/dex#tenant_id>/v2.0"
+    #    clientID: <path:secrets/data/production/oauth-client/entra-id/dex#client_id>
+    #    clientSecret: <path:secrets/data/production/oauth-client/entra-id/dex#client_secret>
     #    redirectURI: https://dex.aimhighergg.com/callback
     #    scopes:
     #      - profile
@@ -48,8 +48,8 @@ config:
       name: Google
       config:
         issuer: https://accounts.google.com
-        clientID: <path:secrets/data/oauth-client/google/dex#client_id>
-        clientSecret: <path:secrets/data/oauth-client/google/dex#client_secret>
+        clientID: <path:secrets/data/production/oauth-client/google/dex#client_id>
+        clientSecret: <path:secrets/data/production/oauth-client/google/dex#client_secret>
         redirectURI: https://dex.aimhighergg.com/callback
         providerDiscoveryOverrides:
           authURL: "https://accounts.google.com/o/oauth2/v2/auth?prompt=select_account"
@@ -63,43 +63,48 @@ config:
           - email
 
   staticClients:
-    - id: <path:secrets/data/oauth-client/dex/immich#client_id>
-      name: Immich
-      secret: <path:secrets/data/oauth-client/dex/immich#client_secret>
+    - id: <path:secrets/data/production/oauth-client/dex/zot#client_id>
+      name: zot
+      secret: <path:secrets/data/production/oauth-client/dex/zot#client_secret>
       redirectURIs:
-        - "<path:secrets/data/immich#EXTERNAL_DOMAIN>/auth/login"
-        - "<path:secrets/data/immich#EXTERNAL_DOMAIN>/user-settings"
-        - "<path:secrets/data/immich#EXTERNAL_DOMAIN>/api/oauth/mobile-redirect"
+        - https://registry.aimhighergg.com/zot/auth/callback/oidc
+    - id: <path:secrets/data/production/oauth-client/dex/immich#client_id>
+      name: Immich
+      secret: <path:secrets/data/production/oauth-client/dex/immich#client_secret>
+      redirectURIs:
+        - "<path:secrets/data/production/immich#EXTERNAL_DOMAIN>/auth/login"
+        - "<path:secrets/data/production/immich#EXTERNAL_DOMAIN>/user-settings"
+        - "<path:secrets/data/production/immich#EXTERNAL_DOMAIN>/api/oauth/mobile-redirect"
         - "http://localhost:8080/auth/login"
         - "http://localhost:8080/user-settings"
-    - id: <path:secrets/data/oauth-client/dex/vault#client_id>
+    - id: <path:secrets/data/production/oauth-client/dex/vault#client_id>
       name: Vault
-      secret: <path:secrets/data/oauth-client/dex/vault#client_secret>
+      secret: <path:secrets/data/production/oauth-client/dex/vault#client_secret>
       redirectURIs:
-        - "<path:secrets/data/oauth-client/dex/vault#redirect_uri>"
+        - "<path:secrets/data/production/oauth-client/dex/vault#redirect_uri>"
         - "http://localhost:8250/oidc/callback"
-    - id: <path:secrets/data/oauth-client/dex/bloggg#client_id>
+    - id: <path:secrets/data/production/oauth-client/dex/bloggg#client_id>
       name: Bloggg
-      secret: <path:secrets/data/oauth-client/dex/bloggg#client_secret>
+      secret: <path:secrets/data/production/oauth-client/dex/bloggg#client_secret>
       redirectURIs:
-        - "<path:secrets/data/oauth-client/dex/bloggg#redirect_uri>"
+        - "<path:secrets/data/production/oauth-client/dex/bloggg#redirect_uri>"
         - http://localhost:8080/api/auth/callback
-    - id: <path:secrets/data/oauth-client/dex/nc/production#client_id>
-      name: <path:secrets/data/oauth-client/dex/nc/production#name>
-      secret: <path:secrets/data/oauth-client/dex/nc/production#client_secret>
+    - id: <path:secrets/data/production/oauth-client/dex/nc/production#client_id>
+      name: <path:secrets/data/production/oauth-client/dex/nc/production#name>
+      secret: <path:secrets/data/production/oauth-client/dex/nc/production#client_secret>
       redirectURIs:
-        - "<path:secrets/data/oauth-client/dex/nc/production#redirect_uri>"
+        - "<path:secrets/data/production/oauth-client/dex/nc/production#redirect_uri>"
         - "http://localhost:8080/apps/user_oidc/code"
-    - id: <path:secrets/data/oauth-client/dex/ac/production#client_id>
-      name: <path:secrets/data/oauth-client/dex/ac/production#name>
-      secret: <path:secrets/data/oauth-client/dex/ac/production#client_secret>
+    - id: <path:secrets/data/production/oauth-client/dex/ac/production#client_id>
+      name: <path:secrets/data/production/oauth-client/dex/ac/production#name>
+      secret: <path:secrets/data/production/oauth-client/dex/ac/production#client_secret>
       redirectURIs:
-        - "<path:secrets/data/oauth-client/dex/ac/production#redirect_uri>"
-    - id: <path:secrets/data/oauth-client/dex/oauth2-proxy#client_id>
-      name: <path:secrets/data/oauth-client/dex/oauth2-proxy#client_id>
-      secret: <path:secrets/data/oauth-client/dex/oauth2-proxy#client_secret>
+        - "<path:secrets/data/production/oauth-client/dex/ac/production#redirect_uri>"
+    - id: <path:secrets/data/production/oauth-client/dex/oauth2-proxy#client_id>
+      name: <path:secrets/data/production/oauth-client/dex/oauth2-proxy#client_id>
+      secret: <path:secrets/data/production/oauth-client/dex/oauth2-proxy#client_secret>
       redirectURIs:
-        - <path:secrets/data/oauth-client/dex/oauth2-proxy#redirect_uri>
+        - "<path:secrets/data/production/oauth-client/dex/oauth2-proxy#redirect_uri>"
   
 
 serviceAccount:

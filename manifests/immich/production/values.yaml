@@ -14,28 +14,28 @@ server:
     size: 50Gi
   secret:
     annotations:
-      avp.kubernetes.io/path: "secrets/data/immich"
+      avp.kubernetes.io/path: "secrets/data/production/immich"
     stringData:
       DB_PASSWORD: <DB_PASSWORD>
       DB_USERNAME: <DB_USERNAME>
       DB_DATABASE_NAME: <DB_DATABASE_NAME>
   immichConfigAnnotations:
-    avp.kubernetes.io/path: "secrets/data/immich"
+    avp.kubernetes.io/path: "secrets/data/production/immich"
   immichConfig:
     immich.yaml: |
       server:
-        externalDomain: "<path:secrets/data/immich#EXTERNAL_DOMAIN>"
+        externalDomain: "<path:secrets/data/production/immich#EXTERNAL_DOMAIN>"
       passwordLogin:
         enabled: true
       oauth:
         enabled: true
         issuerUrl: "https://dex.aimhighergg.com"
-        clientId: <path:secrets/data/oauth-client/dex/immich#client_id>
-        clientSecret: <path:secrets/data/oauth-client/dex/immich#client_secret>
+        clientId: <path:secrets/data/production/oauth-client/dex/immich#client_id>
+        clientSecret: <path:secrets/data/production/oauth-client/dex/immich#client_secret>
         scope: "openid email profile"
         signingAlgorithm: "RS256"
         mobileOverrideEnabled: true
-        mobileRedirectUri: "<path:secrets/data/immich#EXTERNAL_DOMAIN>/api/oauth/mobile-redirect"
+        mobileRedirectUri: "<path:secrets/data/production/immich#EXTERNAL_DOMAIN>/api/oauth/mobile-redirect"
         autoRegister: false
       machineLearning:
         enabled: true
@@ -51,7 +51,7 @@ postgres:
     size: 5Gi
   secret:
     annotations:
-      avp.kubernetes.io/path: "secrets/data/immich"
+      avp.kubernetes.io/path: "secrets/data/production/immich"
     stringData:
       POSTGRES_PASSWORD: <DB_PASSWORD>
       POSTGRES_USER: <DB_USERNAME>

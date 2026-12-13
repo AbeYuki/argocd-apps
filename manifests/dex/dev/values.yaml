@@ -32,9 +32,9 @@ config:
     #  id: entra-id
     #  name: Microsoft Entra ID
     #  config:
-    #    issuer: "https://login.microsoftonline.com/<path:secrets/data/oauth-client/entra-id/dex-dev#tenant_id>/v2.0"
-    #    clientID: <path:secrets/data/oauth-client/entra-id/dex-dev#client_id>
-    #    clientSecret: <path:secrets/data/oauth-client/entra-id/dex-dev#client_secret>
+    #    issuer: "https://login.microsoftonline.com/<path:secrets/data/development/oauth-client/entra-id/dex#tenant_id>/v2.0"
+    #    clientID: <path:secrets/data/development/oauth-client/entra-id/dex#client_id>
+    #    clientSecret: <path:secrets/data/development/oauth-client/entra-id/dex#client_secret>
     #    redirectURI: https://dex-dev.aimhighergg.com/callback
     #    scopes:
     #      - profile
@@ -66,22 +66,22 @@ config:
       name: Immich Dev
       secret: <path:secrets/data/oauth-client/dex-dev/immich-dev#client_secret>
       redirectURIs:
-        - "<path:secrets/data/immich-dev#EXTERNAL_DOMAIN>/auth/login"
-        - "<path:secrets/data/immich-dev#EXTERNAL_DOMAIN>/user-settings"
-        - "<path:secrets/data/immich-dev#EXTERNAL_DOMAIN>/api/oauth/mobile-redirect"
+        - "<path:secrets/data/production/immich-dev#EXTERNAL_DOMAIN>/auth/login"
+        - "<path:secrets/data/production/immich-dev#EXTERNAL_DOMAIN>/user-settings"
+        - "<path:secrets/data/production/immich-dev#EXTERNAL_DOMAIN>/api/oauth/mobile-redirect"
         - "http://localhost:8080/auth/login"
         - "http://localhost:8080/user-settings"
     - id: <path:secrets/data/oauth-client/dex-dev/bloggg#client_id>
       name: Bloggg
       secret: <path:secrets/data/oauth-client/dex-dev/bloggg#client_secret>
       redirectURIs:
-        - "<path:secrets/data/oauth-client/dex-dev/bloggg#redirect_uri>"
+        - "<path:secrets/data/production/bloggg#redirect_uri>"
         - http://localhost:8080/api/auth/callback
-    - id: <path:secrets/data/oauth-client/dex/nc/dev#client_id>
-      name: <path:secrets/data/oauth-client/dex/nc/dev#name>
-      secret: <path:secrets/data/oauth-client/dex/nc/dev#client_secret>
+    - id: <path:secrets/data/development/oauth-client/nc/dev#client_id>
+      name: <path:secrets/data/development/oauth-client/nc/dev#name>
+      secret: <path:secrets/data/development/oauth-client/nc/dev#client_secret>
       redirectURIs:
-        - "<path:secrets/data/oauth-client/dex/nc/dev#redirect_uri>"
+        - "<path:secrets/data/development/oauth-client/nc/dev#redirect_uri>"
         - "http://localhost:8080/apps/user_oidc/code"
 
 serviceAccount:

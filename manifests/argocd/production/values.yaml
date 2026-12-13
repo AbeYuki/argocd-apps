@@ -35,13 +35,13 @@ configs:
     controller.repo.server.timeout.seconds: "300"
     server.repo.server.timeout.seconds: "300"
   cm:
-    url: <path:secrets/data/argocd/cm/production#url>
+    url: <path:secrets/data/production/argocd/cm/production#url>
     exec.enabled: true
     oidc.config: |
-      name: <path:secrets/data/argocd/cm/production#name>
-      issuer: <path:secrets/data/argocd/cm/production#issuer>
-      clientID: <path:secrets/data/argocd/cm/production#client_id>
-      clientSecret: <path:secrets/data/argocd/cm/production#client_secret>
+      name: <path:secrets/data/production/argocd/cm/production#name>
+      issuer: <path:secrets/data/production/argocd/cm/production#issuer>
+      clientID: <path:secrets/data/production/argocd/cm/production#client_id>
+      clientSecret: <path:secrets/data/production/argocd/cm/production#client_secret>
       requestedScopes:
         - openid
         - profile
@@ -76,8 +76,8 @@ configs:
     policy.default: ""
     scopes: "[groups, email]"
     policy.csv: |
-      <path:secrets/data/argocd/cm/production#policy_admin>
-      <path:secrets/data/argocd/cm/production#policy_user>
+      <path:secrets/data/production/argocd/cm/production#policy_admin>
+      <path:secrets/data/production/argocd/cm/production#policy_user>
   cmp:
     create: true
     plugins:
