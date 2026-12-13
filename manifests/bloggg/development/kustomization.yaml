@@ -1,0 +1,61 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: bloggg-dev
+resources:
+  - ../base
+  - secret-registry.yaml
+
+images:
+  - name: bloggg-api
+    newName: bloggg-api
+    newTag: 0.1.0
+  - name: bloggg-ui
+    newName: bloggg-ui
+    newTag: 0.1.0
+  - name: ghcr.io/cloudnative-pg/postgresql
+    newTag: "16"
+replicas:
+  - name: bloggg-api
+    count: 1
+  - name: bloggg-ui
+    count: 2
+
+secretGenerator:
+  - name: bloggg-db
+    type: kubernetes.io/basic-auth
+    envs:
+      - bloggg-db.env
+    options:
+      disableNameSuffixHash: true
+      labels:
+        cnpg.io/reload: "true"
+  - name: bloggg-api
+    envs:
+      - bloggg-api.env
+  - name: bloggg-ui
+    envs:
+      - bloggg-ui.env
+
+patches:
+  - target:
+      group: postgresql.cnpg.io
+      version: v1
+      kind: Cluster
+      name: bloggg-db
+    patch: |-
+      - op: replace
+        path: /spec/instances
+        value: 1
+      - op: add
+        path: /spec/storage/storageClass
+        value: longhorn-replica-2
+      - op: replace
+        path: /spec/storage/size
+        value: 3Gi
+  - target:
+      kind: PersistentVolumeClaim
+      name: bloggg-uploads
+    patch: |-
+      - op: add
+        path: /spec/storageClassName
+        value: longhorn-replica-2

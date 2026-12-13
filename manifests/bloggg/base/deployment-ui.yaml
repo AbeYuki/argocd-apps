@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bloggg-ui
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: bloggg-ui
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: bloggg-ui
+    spec:
+      imagePullSecrets:
+        - name: container-registry
+      containers:
+        - name: ui
+          image: bloggg-ui:local
+          envFrom:
+            - secretRef:
+                name: bloggg-ui
+          ports:
+            - name: http
+              containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+          livenessProbe:
+            httpGet:
+              path: /
+              port: http
+          resources:
+            requests:
+              cpu: 50m
+              memory: 32Mi
+            limits:
+              memory: 128Mi

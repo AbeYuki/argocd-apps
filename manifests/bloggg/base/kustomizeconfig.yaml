@@ -1,0 +1,5 @@
+images:
+  - group: postgresql.cnpg.io
+    version: v1
+    kind: Cluster
+    path: spec/imageName
