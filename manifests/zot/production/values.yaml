@@ -1,0 +1,103 @@
+fullnameOverride: zot
+replicaCount: 1
+
+image:
+  repository: ghcr.io/project-zot/zot
+  tag: v2.1.24
+
+service:
+  type: ClusterIP
+  port: 5000
+
+serviceHeadless:
+  enabled: true
+
+persistence: true
+pvc:
+  create: true
+  accessModes:
+    - ReadWriteOnce
+  storage: 20Gi
+  storageClassName: nfs-apps
+
+mountConfig: false
+configFiles:
+  config.json: null
+config:
+  distSpecVersion: 1.1.0
+  storage:
+    rootDirectory: /var/lib/registry
+    gc: true
+    dedupe: true
+  http:
+    address: 0.0.0.0
+    port: "5000"
+    externalUrl: <path:secrets/data/production/zot/ingress#url>
+    realm: zot
+    auth:
+      apikey: true
+      htpasswd:
+        path: /secret/htpasswd
+      openid:
+        providers:
+          oidc:
+            issuer: <path:secrets/data/production/zot/oidc#issuer>
+            credentialsFile: /secret/oidc-credentials.json
+            scopes:
+              - openid
+              - profile
+              - email
+    accessControl:
+      repositories:
+        "**":
+          policies:
+            - users:
+                - <path:secrets/data/production/zot/config#machine_user>
+              actions:
+                - read
+          defaultPolicy: []
+          anonymousPolicy: []
+      adminPolicy:
+        users:
+          - <path:secrets/data/production/zot/config#admin_user>
+        actions:
+          - read
+          - create
+          - update
+          - delete
+  extensions:
+    search:
+      enable: true
+      cve:
+        updateInterval: 24h
+    ui:
+      enable: true
+  log:
+    level: info
+
+# Resolve these placeholders with argocd-vault-plugin after Helm rendering.
+# htpasswd must contain only the bcrypt entry for the machine user `zot`.
+mountSecret: true
+secretFiles:
+  htpasswd: <path:secrets/data/production/zot/config#htpasswd_hash>
+  oidc-credentials.json: |-
+    {
+      "clientid": "<path:secrets/data/production/oauth-client/dex/zot#client_id>",
+      "clientsecret": "<path:secrets/data/production/oauth-client/dex/zot#client_secret>"
+    }
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: "2"
+    memory: 2Gi
+
+startupProbe:
+  initialDelaySeconds: 5
+  periodSeconds: 10
+  failureThreshold: 30
+
+test:
+  enabled: false

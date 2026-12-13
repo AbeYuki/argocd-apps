@@ -482,6 +482,14 @@ spec:
             autoSync: false
             syncOptions:
               - CreateNamespace=true
+          - name: zot
+            namespace: zot
+            repoURL: https://github.com/AbeYuki/argocd-apps.git
+            path: ./manifests/zot/production
+            plugin: argocd-vault-plugin-kustomize-helmcharts
+            autoSync: false
+            syncOptions:
+              - CreateNamespace=true
   template:
     metadata:
       name: "{{ .name }}"
