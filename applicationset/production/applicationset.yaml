@@ -451,7 +451,7 @@ spec:
             syncOptions:
               - CreateNamespace=true
           - name: viteful-dev
-            namespace:  <path:secrets/data/viteful/dev/namespace#NAMESPACE>
+            namespace:  <path:secrets/data/development/viteful/namespace#NAMESPACE>
             repoURL: https://github.com/AbeYuki/argocd-apps.git
             path: ./manifests/viteful/dev
             plugin: ""
@@ -459,7 +459,7 @@ spec:
             syncOptions:
               - CreateNamespace=true
           - name: viteful
-            namespace:  <path:secrets/data/viteful/production/namespace#NAMESPACE>
+            namespace:  <path:secrets/data/production/viteful/namespace#NAMESPACE>
             repoURL: https://github.com/AbeYuki/argocd-apps.git
             path: ./manifests/viteful/production
             plugin: ""
