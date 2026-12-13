@@ -493,7 +493,7 @@ spec:
           - name: bloggg-dev
             namespace: bloggg-dev
             repoURL: https://github.com/AbeYuki/argocd-apps.git
-            path: ./manifests/bloggg/dev
+            path: ./manifests/bloggg/development
             plugin: ""
             autoSync: false
             syncOptions:
