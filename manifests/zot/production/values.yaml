@@ -34,7 +34,7 @@ configFiles:
       "http": {
         "address": "0.0.0.0",
         "port": "5000",
-        "externalUrl": "<path:secrets/data/production/zot/ingress#url>",
+        "externalUrl": "<path:secrets/data/production/zot/config#url>",
         "realm": "zot",
         "auth": {
           "apikey": true,
@@ -44,7 +44,7 @@ configFiles:
           "openid": {
             "providers": {
               "oidc": {
-                "issuer": "<path:secrets/data/production/zot/oidc#issuer>",
+                "issuer": "<path:secrets/data/production/zot/config#issuer>",
                 "credentialsFile": "/secret/oidc-credentials.json",
                 "scopes": [
                   "openid",
@@ -54,7 +54,7 @@ configFiles:
               }
             },
             "callbackAllowOrigins": [
-              "<path:secrets/data/production/zot/ingress#url>"
+              "<path:secrets/data/production/zot/config#url>"
             ]
           }
         },
