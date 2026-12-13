@@ -16,6 +16,7 @@ spec:
       containers:
         - name: ui
           image: bloggg-ui:local
+          imagePullPolicy: Always
           envFrom:
             - secretRef:
                 name: bloggg-ui
