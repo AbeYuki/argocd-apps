@@ -77,11 +77,11 @@ config:
       redirectURIs:
         - "<path:secrets/data/development/bloggg#redirect_uri>"
         - http://localhost:8080/api/auth/callback
-    - id: <path:secrets/data/development/oauth-client/nc/dev#client_id>
-      name: <path:secrets/data/development/oauth-client/nc/dev#name>
-      secret: <path:secrets/data/development/oauth-client/nc/dev#client_secret>
+    - id: <path:secrets/data/development/oauth-client/nc#client_id>
+      name: <path:secrets/data/development/oauth-client/nc#name>
+      secret: <path:secrets/data/development/oauth-client/nc#client_secret>
       redirectURIs:
-        - "<path:secrets/data/development/oauth-client/nc/dev#redirect_uri>"
+        - "<path:secrets/data/development/oauth-client/nc#redirect_uri>"
         - "http://localhost:8080/apps/user_oidc/code"
 
 serviceAccount:
