@@ -10,3 +10,16 @@ spec:
     body:
       type: Inline
       inline: "Forbidden"
+---
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: HTTPRouteFilter
+metadata:
+  name: deny-filter
+  namespace: bloggg
+spec:
+  directResponse:
+    statusCode: 403
+    contentType: text/plain
+    body:
+      type: Inline
+      inline: "Forbidden"
