@@ -24,10 +24,7 @@ spec:
             name: aimhighergg-tls
       allowedRoutes:
         namespaces:
-          from: Selector
-          selector: 
-            matchLabels:
-              gateway: www-aimhighergg-com
+          from: All
     - name: https-wiki-aimhighergg-com
       protocol: HTTPS
       port: 443

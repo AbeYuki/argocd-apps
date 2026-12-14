@@ -3,7 +3,7 @@ apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
   name: www-aimhighergg-com
-  namespace: www-aimhighergg-com
+  namespace: bloggg
 spec:
   parentRefs:
     - group: gateway.networking.k8s.io
@@ -43,3 +43,359 @@ spec:
       backendRefs:
         - name: www-aimhighergg-com-frontend-static03-001
           port: 80
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: www-aimhighergg-com-redirect-01
+  namespace: bloggg
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: envoy
+      namespace: envoy-gateway
+  hostnames:
+    - www.aimhighergg.com
+  rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /argocd-app-of-apps-application-overlays
+        - path:
+            type: Exact
+            value: /argocd-app-of-apps-application-overlays/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/argocd-app-of-apps-application-overlays
+    - matches:
+        - path:
+            type: Exact
+            value: /argocd-gitops-kubernetes-ci-cd
+        - path:
+            type: Exact
+            value: /argocd-gitops-kubernetes-ci-cd/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/argocd-gitops-kubernetes-ci-cd
+    - matches:
+        - path:
+            type: Exact
+            value: /argocd-vault-plugin-sidecar
+        - path:
+            type: Exact
+            value: /argocd-vault-plugin-sidecar/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/argocd-vault-plugin-sidecar
+    - matches:
+        - path:
+            type: Exact
+            value: /gitlab-saas-%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6
+        - path:
+            type: Exact
+            value: /gitlab-saas-%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/
+        - path:
+            type: Exact
+            value: /gitlab-saas-%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6
+        - path:
+            type: Exact
+            value: /gitlab-saas-%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/gitlab-saas-%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6
+    - matches:
+        - path:
+            type: Exact
+            value: /glusterfs-install-configure
+        - path:
+            type: Exact
+            value: /glusterfs-install-configure/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/glusterfs-install-configure
+    - matches:
+        - path:
+            type: Exact
+            value: /grafana-loki-simple-scalable-deployment-mode
+        - path:
+            type: Exact
+            value: /grafana-loki-simple-scalable-deployment-mode/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/grafana-loki-simple-scalable-deployment-mode
+    - matches:
+        - path:
+            type: Exact
+            value: /ingress-nginx-acl-annotations-snippet
+        - path:
+            type: Exact
+            value: /ingress-nginx-acl-annotations-snippet/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/ingress-nginx-acl-annotations-snippet
+    - matches:
+        - path:
+            type: Exact
+            value: /kube-state-metrics-customresourcedefinitioncrd-monitoring
+        - path:
+            type: Exact
+            value: /kube-state-metrics-customresourcedefinitioncrd-monitoring/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/kube-state-metrics-customresourcedefinitioncrd-monitoring
+    - matches:
+        - path:
+            type: Exact
+            value: /kubernetes-datadog-install
+        - path:
+            type: Exact
+            value: /kubernetes-datadog-install/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/kubernetes-datadog-install
+    - matches:
+        - path:
+            type: Exact
+            value: /kubernetes-github-actions-self-hosted-runner-actions-runner-controller
+        - path:
+            type: Exact
+            value: /kubernetes-github-actions-self-hosted-runner-actions-runner-controller/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/kubernetes-github-actions-self-hosted-runner-actions-runner-controller
+    - matches:
+        - path:
+            type: Exact
+            value: /kubernetes-grafana-loki-promtail-influxdb-telegraf
+        - path:
+            type: Exact
+            value: /kubernetes-grafana-loki-promtail-influxdb-telegraf/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/kubernetes-grafana-loki-promtail-influxdb-telegraf
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: www-aimhighergg-com-redirect-02
+  namespace: bloggg
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: envoy
+      namespace: envoy-gateway
+  hostnames:
+    - www.aimhighergg.com
+  rules:
+    - matches:
+        - path:
+            type: Exact
+            value: /kubernetes-kustomize-kustomization-yaml
+        - path:
+            type: Exact
+            value: /kubernetes-kustomize-kustomization-yaml/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/kubernetes-kustomize-kustomization-yaml
+    - matches:
+        - path:
+            type: Exact
+            value: /kustomize-helmcharts
+        - path:
+            type: Exact
+            value: /kustomize-helmcharts/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/kustomize-helmcharts
+    - matches:
+        - path:
+            type: Exact
+            value: /longhorn-%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6
+        - path:
+            type: Exact
+            value: /longhorn-%e3%81%ab%e3%81%a4%e3%81%84%e3%81%a6/
+        - path:
+            type: Exact
+            value: /longhorn-%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6
+        - path:
+            type: Exact
+            value: /longhorn-%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/longhorn-%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6
+    - matches:
+        - path:
+            type: Exact
+            value: /lvm-configure
+        - path:
+            type: Exact
+            value: /lvm-configure/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/lvm-configure
+    - matches:
+        - path:
+            type: Exact
+            value: /microk8s-install-ha-cluster
+        - path:
+            type: Exact
+            value: /microk8s-install-ha-cluster/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/microk8s-install-ha-cluster
+    - matches:
+        - path:
+            type: Exact
+            value: /microk8s-lets-encrypt-cert-manager-ingress
+        - path:
+            type: Exact
+            value: /microk8s-lets-encrypt-cert-manager-ingress/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/microk8s-lets-encrypt-cert-manager-ingress
+    - matches:
+        - path:
+            type: Exact
+            value: /microk8s-lets-encrypt-cert-manager-ingress-2
+        - path:
+            type: Exact
+            value: /microk8s-lets-encrypt-cert-manager-ingress-2/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/microk8s-lets-encrypt-cert-manager-ingress-2
+    - matches:
+        - path:
+            type: Exact
+            value: /raspberrypi-ssd-boot-enclosure
+        - path:
+            type: Exact
+            value: /raspberrypi-ssd-boot-enclosure/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/raspberrypi-ssd-boot-enclosure
+    - matches:
+        - path:
+            type: Exact
+            value: /test-ansible-docker-compose
+        - path:
+            type: Exact
+            value: /test-ansible-docker-compose/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/test-ansible-docker-compose
+    - matches:
+        - path:
+            type: Exact
+            value: /vault-argocd-vault-plugin
+        - path:
+            type: Exact
+            value: /vault-argocd-vault-plugin/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/vault-argocd-vault-plugin
+    - matches:
+        - path:
+            type: Exact
+            value: /victorialogs-%e3%81%ab-journal-%e3%81%ae%e3%83%ad%e3%82%b0%e3%82%92%e9%80%81%e4%bf%a1%e3%81%97%e3%81%a6%e3%81%bf%e3%81%9f
+        - path:
+            type: Exact
+            value: /victorialogs-%e3%81%ab-journal-%e3%81%ae%e3%83%ad%e3%82%b0%e3%82%92%e9%80%81%e4%bf%a1%e3%81%97%e3%81%a6%e3%81%bf%e3%81%9f/
+        - path:
+            type: Exact
+            value: /victorialogs-%E3%81%AB-journal-%E3%81%AE%E3%83%AD%E3%82%B0%E3%82%92%E9%80%81%E4%BF%A1%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F
+        - path:
+            type: Exact
+            value: /victorialogs-%E3%81%AB-journal-%E3%81%AE%E3%83%AD%E3%82%B0%E3%82%92%E9%80%81%E4%BF%A1%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F/
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            statusCode: 301
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /posts/victorialogs-%E3%81%AB-journal-%E3%81%AE%E3%83%AD%E3%82%B0%E3%82%92%E9%80%81%E4%BF%A1%E3%81%97%E3%81%A6%E3%81%BF%E3%81%9F
