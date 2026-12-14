@@ -498,6 +498,14 @@ spec:
             autoSync: false
             syncOptions:
               - CreateNamespace=true
+          - name: bloggg
+            namespace: bloggg
+            repoURL: https://github.com/AbeYuki/argocd-apps.git
+            path: ./manifests/bloggg/production
+            plugin: ""
+            autoSync: false
+            syncOptions:
+              - CreateNamespace=true
   template:
     metadata:
       name: "{{ .name }}"
