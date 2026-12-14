@@ -11,7 +11,7 @@ images:
     newTag: 0.1.0
   - name: bloggg-ui
     newName: registry.aimhighergg.com/bloggg-ui
-    newTag: 0.1.0
+    newTag: 0.1.1
   - name: ghcr.io/cloudnative-pg/postgresql
     newTag: "16"
 replicas:
