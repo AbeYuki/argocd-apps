@@ -105,7 +105,11 @@ config:
       secret: <path:secrets/data/production/oauth-client/dex/oauth2-proxy#client_secret>
       redirectURIs:
         - "<path:secrets/data/production/oauth-client/dex/oauth2-proxy#redirect_uri>"
-  
+    - id: <path:secrets/data/production/oauth-client/dex/grafana#client_id>
+      name: <path:secrets/data/production/oauth-client/dex/grafana#client_id>
+      secret: <path:secrets/data/production/oauth-client/dex/grafana#client_secret>
+      redirectURIs:
+        - "<path:secrets/data/production/oauth-client/dex/grafana#redirect_uri>"
 
 serviceAccount:
   create: true
