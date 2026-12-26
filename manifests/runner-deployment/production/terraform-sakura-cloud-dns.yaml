@@ -4,7 +4,7 @@ metadata:
   name: arc-runner-terraform-sakura-cloud-dns
   namespace: arc-system
 spec:
-  replicas: 3
+  replicas: 2
   template:
     spec:
       repository: AbeYuki/terraform-sakura-cloud-dns

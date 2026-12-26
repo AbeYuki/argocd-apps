@@ -13,6 +13,6 @@ data:
               # Reserve a baseline; allow bursts without a CPU limit.
               cpu: "250m"
               # Leave room for existing workloads on the runner's node.
-              memory: 512Mi
+              memory: 256Mi
             limits:
               memory: 4Gi
