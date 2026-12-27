@@ -18,4 +18,5 @@ resources:
   - additional-scrape-configs-secret.yaml
   - block-discard-textfile-collector.yaml
   - grafana-admin-secret.yaml
+  - grafana-oauth-secret.yaml
   - blackbox-probe.yaml

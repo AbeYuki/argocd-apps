@@ -42,6 +42,14 @@ grafana:
     - victoriametrics-logs-datasource
     - victoriametrics-metrics-datasource
   additionalDataSources:
+    - name: VictoriaMetrics-Prometheus
+      uid: victoria-metrics-prometheus
+      type: prometheus
+      access: proxy
+      url: http://victoria-metrics-cluster-vmselect.monitoring.svc.cluster.local:8481/select/0/prometheus
+      editable: false
+      jsonData:
+        timeInterval: 60s
     - name: VictoriaLogs
       uid: victoria-logs-cluster
       type: victoriametrics-logs-datasource
@@ -54,13 +62,36 @@ grafana:
       access: proxy
       url: http://victoria-metrics-cluster-vmselect.monitoring.svc.cluster.local:8481/select/0/prometheus
       editable: false
+      jsonData:
+        timeInterval: 60s
   admin:
     existingSecret: kube-prometheus-stack-grafana-admin
     userKey: admin-user
     passwordKey: admin-password
+  envFromSecret: kube-prometheus-stack-grafana-oauth
   grafana.ini:
     server:
       root_url: https://kps-grafana.aimhighergg.com
+    auth.anonymous:
+      enabled: false
+    auth.generic_oauth:
+      enabled: true
+      name: Dex
+      allow_sign_up: true
+      auto_login: false
+      scopes: openid email profile
+      email_attribute_path: email
+      name_attribute_path: name
+      use_pkce: true
+      use_refresh_token: false
+      role_attribute_strict: true
+    auth:
+      login_cookie_name: grafana_session
+    security:
+      cookie_secure: true
+      cookie_samesite: lax
+    users:
+      auto_assign_org_id: 1
 
 kubeApiServer:
   enabled: true
