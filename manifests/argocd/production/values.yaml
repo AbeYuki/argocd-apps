@@ -7,7 +7,7 @@ global:
 controller:
   resources:
     requests:
-      cpu: 500m
+      cpu: 250m
       memory: 1Gi
   metrics:
     enabled: true
@@ -451,7 +451,7 @@ server:
   name: server
   resources:
     requests:
-      cpu: 300m
+      cpu: 100m
       memory: 512Mi
   metrics:
     enabled: true
@@ -467,7 +467,8 @@ server:
     enabled: true
     minReplicas: 2
     maxReplicas: 4
-    targetCPUUtilizationPercentage: 50
+    # requests 削減後も CPU のスケール基準を 150m/Pod に維持
+    targetCPUUtilizationPercentage: 150
     targetMemoryUtilizationPercentage: 50
     behavior:
       scaleDown:

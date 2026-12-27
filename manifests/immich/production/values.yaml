@@ -2,7 +2,7 @@ server:
   replicaCount: 2
   resources: 
     requests:
-      memory: 2048Mi
+      memory: 1792Mi
       cpu: "1"
     limits:
       memory: 2048Mi

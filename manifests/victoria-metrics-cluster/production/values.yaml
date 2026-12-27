@@ -1,7 +1,7 @@
 vmselect:
   resources:
     requests:
-      cpu: 50m
+      cpu: 25m
       memory: 128Mi
     limits:
       cpu: 250m
@@ -10,7 +10,7 @@ vmselect:
 vminsert:
   resources:
     requests:
-      cpu: 100m
+      cpu: 50m
       memory: 256Mi
     limits:
       cpu: 500m

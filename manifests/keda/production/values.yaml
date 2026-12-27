@@ -1,0 +1,10 @@
+resources:
+  operator:
+    requests:
+      cpu: 25m
+  metricServer:
+    requests:
+      cpu: 25m
+  webhooks:
+    requests:
+      cpu: 10m

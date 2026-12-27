@@ -20,6 +20,9 @@ alertmanager:
   enabled: true
   alertmanagerSpec:
     replicas: 3
+    resources:
+      requests:
+        memory: 128Mi
     externalUrl: https://kps-alertmanager.aimhighergg.com
     useExistingSecret: true
     configSecret: kube-prometheus-stack-alertmanager-config
@@ -179,7 +182,7 @@ prometheus-node-exporter:
       maxUnavailable: 2
   resources:
     requests:
-      cpu: 50m
+      cpu: 25m
       memory: 50Mi
     limits:
       cpu: 100m
@@ -213,8 +216,8 @@ prometheus:
     maximumStartupDurationSeconds: 900
     resources:
       requests:
-        cpu: "2"
-        memory: 3Gi
+        cpu: 500m
+        memory: 2560Mi
       limits:
         memory: 5Gi
     # compaction 中は health endpoint の応答が一時的に遅延する可能性があり
