@@ -8,6 +8,9 @@ spec:
     type: Kubernetes
     kubernetes:
       envoyDeployment:
+        pod:
+          nodeSelector:
+            kubernetes.io/hostname: node8
         container:
           resources:
             requests:
