@@ -110,6 +110,7 @@ config:
       secret: <path:secrets/data/production/oauth-client/dex/grafana#client_secret>
       redirectURIs:
         - "<path:secrets/data/production/oauth-client/dex/grafana#redirect_uri>"
+        - "<path:secrets/data/production/oauth-client/dex/grafana#redirect_uri_kps>"
 
 serviceAccount:
   create: true
