@@ -47,6 +47,7 @@ grafana:
     size: 1Gi
   deploymentStrategy:
     type: Recreate
+    rollingUpdate: null
   plugins:
     - victoriametrics-logs-datasource
     - victoriametrics-metrics-datasource
