@@ -38,6 +38,15 @@ alertmanager:
 
 grafana:
   enabled: true
+  persistence:
+    enabled: true
+    type: pvc
+    storageClassName: longhorn-replica-2
+    accessModes:
+      - ReadWriteOnce
+    size: 1Gi
+  deploymentStrategy:
+    type: Recreate
   plugins:
     - victoriametrics-logs-datasource
     - victoriametrics-metrics-datasource
