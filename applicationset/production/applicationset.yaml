@@ -105,15 +105,6 @@ spec:
             autoSync: false
             syncOptions:
               - CreateNamespace=true
-          - name: monitoring
-            namespace: monitoring
-            repoURL: https://github.com/AbeYuki/monitoring-k8s.git
-            path: overlay/prod/
-            plugin: argocd-vault-plugin-kustomize
-            autoSync: true
-            syncOptions:
-              - CreateNamespace=true
-              - ServerSideApply=true
           - name: kube-prometheus-stack
             namespace: monitoring
             repoURL: https://github.com/AbeYuki/argocd-apps.git
