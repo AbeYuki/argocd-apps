@@ -1,6 +1,6 @@
 resources:
   - argocd-aimhighergg-com.yaml
-  - dev-aimhighergg-com.yaml
+  #- dev-aimhighergg-com.yaml
   #- grafana-aimhighergg-com.yaml
   #- longhorn-aimhighergg-com.yaml
   #- prometheus-aimhighergg-com.yaml
@@ -8,4 +8,4 @@ resources:
   #- vlalert-aimhighergg-com.yaml
   #- vmalert-aimhighergg-com.yaml
   - wiki-aimhighergg-com.yaml
-  - www-aimhighergg-com.yaml
+  #- www-aimhighergg-com.yaml
