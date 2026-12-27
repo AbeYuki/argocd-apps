@@ -9,14 +9,14 @@ server:
       memory: 256Mi
   remote:
     write:
-      url: http://victoria-metrics-cluster-vminsert.monitoring.svc:8480
+      url: http://victoria-metrics-cluster-vminsert.monitoring.svc:8480/insert/0/prometheus
     read:
-      url: http://victoria-metrics-cluster-vmselect.monitoring.svc:8481
+      url: http://victoria-metrics-cluster-vmselect.monitoring.svc:8481/select/0/prometheus
   notifier:
     alertmanager:
       url: http://kube-prometheus-stack-alertmanager.monitoring.svc:9093
   extraArgs:
-    external.url: "https://grafana.aimhighergg.com"
+    external.url: "https://kps-grafana.aimhighergg.com"
     external.alert.source: >-
       {{- $t := .ActiveAt -}}
       explore?orgId=1&schemaVersion=1&panes=
@@ -33,3 +33,11 @@ server:
         (($t.Add (parseDurationTime `30m`)).UnixMilli)
         | queryEscape }}
       {{- end -}}
+
+# Prometheus による評価・通知・remote write エラーの収集
+serviceMonitor:
+  enabled: true
+  extraLabels:
+    release: kube-prometheus-stack
+  interval: 60s
+  scrapeTimeout: 10s
