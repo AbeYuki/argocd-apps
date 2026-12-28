@@ -14,7 +14,7 @@ nextcloud:
     storageClass: longhorn-replica-2
     accessModes:
       - ReadWriteMany
-    size: 1Gi
+    size: 2Gi
     data:
       enabled: true
       storageClass: "nfs-apps"
