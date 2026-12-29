@@ -7,7 +7,7 @@ defaultRules:
   create: true
   rules:
     # 24h retention の小規模クラスタで 1d/3d の raw series を毎分走査すると
-    # Prometheus の rule evaluation がディスク律速になるため無効化
+    # Prometheus の rule evaluation がディスク I/O によって律速になるため無効化
     kubeApiserverBurnrate: false
     # apiserver_request:burnrate* recording rule に依存する alert も無効化
     kubeApiserverSlos: false
@@ -234,7 +234,8 @@ prometheus-node-exporter:
     capabilities:
       drop:
         - ALL
-  # Filesystem exclusions replace chart defaults; extraArgs would duplicate the flags.
+  # ファイルシステムの除外設定はチャートのデフォルト設定を上書する
+  # 一方、extraArgsを使用すると、フラグが重複してしまう
   defaultArgs:
     - --collector.filesystem.mount-points-exclude=^/(dev|proc|sys|run/containerd/.+|var/lib/docker/.+|var/lib/kubelet/.+)($|/)
     - --collector.filesystem.fs-types-exclude=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|fusectl|hugetlbfs|iso9660|mqueue|nsfs|overlay|proc|procfs|pstore|rpc_pipefs|securityfs|selinuxfs|squashfs|sysfs|tracefs|erofs)$
