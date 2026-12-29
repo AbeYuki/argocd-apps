@@ -1,7 +1,7 @@
 helmCharts:
   - name: vault
     repo: https://helm.releases.hashicorp.com
-    version: "0.30.0"
+    version: "0.35.0"
     namespace: vault
     releaseName: vault
     valuesFile: values.yaml

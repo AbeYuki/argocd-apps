@@ -1,10 +1,20 @@
 global:
   tlsDisable: false
 injector:
+  # Multi-platform index digests (amd64/arm64).
+  image:
+    repository: hashicorp/vault-k8s
+    tag: "1.8.0@sha256:9a8b5abfc04052a754c37c138bfda9ae6d8de0117c07e902be1ac083fc58f9b6"
+  agentImage:
+    repository: hashicorp/vault
+    tag: "2.2.2@sha256:dfa48c2fa2b0099ccb47681ec5c4804bf5aec9d6879ecfee07ad4b92a5427ad6"
   enabled: true
   tls:
     enabled: true
 server:
+  image:
+    repository: hashicorp/vault
+    tag: "2.2.2@sha256:dfa48c2fa2b0099ccb47681ec5c4804bf5aec9d6879ecfee07ad4b92a5427ad6"
   dataStorage:
     enabled: true
     size: 10Gi

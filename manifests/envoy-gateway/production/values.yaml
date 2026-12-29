@@ -1,3 +1,7 @@
+# CRDs are managed by gateway-api-crds and envoy-gateway-crds.
+crds:
+  enabled: false
+
 deployment:
   envoyGateway:
     resources:

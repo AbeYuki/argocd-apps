@@ -13,9 +13,8 @@ service:
 ingressRoute:
   dashboard:
     enabled: false
-logs:
-  access:
-    enabled: true
+accessLog:
+  enabled: true
 metrics:
   prometheus:
     service:

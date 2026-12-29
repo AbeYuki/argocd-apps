@@ -214,7 +214,7 @@ repoServer:
   extraContainers:
     - name: helm-template
       command: [/var/run/argocd/argocd-cmp-server]
-      image: quay.io/argoproj/argocd:v3.6.4
+      image: quay.io/argoproj/argocd:v3.6.7
       resources:
         requests:
           cpu: 50m
@@ -247,7 +247,7 @@ repoServer:
           readOnly: true
     - name: helm-template-avp
       command: [/var/run/argocd/argocd-cmp-server]
-      image: quay.io/argoproj/argocd:v3.6.4
+      image: quay.io/argoproj/argocd:v3.6.7
       resources:
         requests:
           cpu: 50m
@@ -280,7 +280,7 @@ repoServer:
           readOnly: true
     - name: helmfile
       command: [/var/run/argocd/argocd-cmp-server]
-      image: quay.io/argoproj/argocd:v3.6.4
+      image: quay.io/argoproj/argocd:v3.6.7
       resources:
         requests:
           cpu: 50m
@@ -313,7 +313,7 @@ repoServer:
           readOnly: true
     - name: avp-kustomize
       command: [/var/run/argocd/argocd-cmp-server]
-      image: quay.io/argoproj/argocd:v3.6.4
+      image: quay.io/argoproj/argocd:v3.6.7
       resources:
         requests:
           cpu: 50m
@@ -346,7 +346,7 @@ repoServer:
           readOnly: true
     - name: kustomize-helmcharts
       command: [/var/run/argocd/argocd-cmp-server]
-      image: quay.io/argoproj/argocd:v3.6.4
+      image: quay.io/argoproj/argocd:v3.6.7
       resources:
         requests:
           cpu: 50m
@@ -379,7 +379,7 @@ repoServer:
           readOnly: true
     - name: avp-kustomize-helmcharts
       command: [/var/run/argocd/argocd-cmp-server]
-      image: quay.io/argoproj/argocd:v3.6.4
+      image: quay.io/argoproj/argocd:v3.6.7
       resources:
         requests:
           cpu: 50m
